@@ -223,183 +223,185 @@ export default function CartScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#ffffff',
+  container: { 
+    flex: 1, 
+    backgroundColor: '#FFFFFF' 
   },
-  inner: {
-    flex: 1,
-    paddingHorizontal: 16,
-    paddingTop: 8,
+  inner: { 
+    flex: 1, 
+    paddingHorizontal: 20, 
+    paddingTop: 8 
   },
-  headerRow: {
-    paddingTop: 2,
+  headerRow: { 
+    paddingTop: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   backButton: {
-    width: 31,
-    height: 31,
-    borderRadius: 8,
+    width: 40, 
+    height: 40,
+    borderRadius: 12,
     backgroundColor: '#FFF3EC',
     alignItems: 'center',
     justifyContent: 'center',
   },
   title: {
-    marginTop: 18,
-    fontSize: 17,
-    lineHeight: 22,
-    fontWeight: '700',
-    color: '#2A2A2A',
+    marginTop: 24,
+    fontSize: 26, 
+    fontWeight: '800',
+    color: '#1A1A1A',
+    letterSpacing: -0.5,
   },
-  listContent: {
-    paddingTop: 18,
-    paddingBottom: 118,
-    rowGap: 12,
+  listContent: { 
+    paddingTop: 20, 
+    paddingBottom: 120, 
   },
   itemCard: {
-    minHeight: 78,
-    borderRadius: 18,
-    backgroundColor: '#F7F7FB',
-    paddingHorizontal: 11,
-    paddingVertical: 10,
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 24, 
+    padding: 14,
+    marginBottom: 16,
+  
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.04,
+    shadowRadius: 12,
+    elevation: 2,
+    borderWidth: 1,
+    borderColor: '#F1F1F5',
   },
   thumbWrap: {
-    width: 42,
-    height: 42,
-    borderRadius: 12,
-    backgroundColor: '#F3E4D5',
+    width: 70, 
+    height: 70,
+    borderRadius: 20,
+    backgroundColor: '#F8F9FB',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
   },
-  productImage: {
-    position: 'absolute',
+  productImage: { 
+    width: '100%', 
+    height: '100%' 
   },
-  juiceImage: {
-    width: 74,
-    height: 74,
+  itemTextBlock: { 
+    flex: 1, 
+    marginLeft: 16, 
+    justifyContent: 'center' 
   },
-  milkImage: {
-    width: 70,
-    height: 70,
+  itemBrand: { 
+    fontSize: 11, 
+    fontWeight: '600',
+    color: '#BDBDBD', 
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    marginBottom: 2 
   },
-  amberImage: {
-    width: 80,
-    height: 80,
+  itemName: { 
+    fontSize: 15, 
+    fontWeight: '700', 
+    color: '#2D2D2D',
+    marginBottom: 8
   },
-  itemTextBlock: {
-    flex: 1,
-    marginLeft: 10,
-    paddingRight: 8,
+  itemPrice: { 
+    fontSize: 16, 
+    fontWeight: '800', 
+    color: '#F39A66' 
   },
-  itemBrand: {
-    fontSize: 7,
-    lineHeight: 9,
-    color: '#C7BEB6',
-    marginBottom: 4,
-  },
-  itemName: {
-    fontSize: 10,
-    lineHeight: 13,
-    fontWeight: '500',
-    color: '#4A4A4A',
-  },
-  itemPrice: {
-    marginTop: 6,
-    fontSize: 13,
-    lineHeight: 16,
-    fontWeight: '700',
-    color: '#F18E4B',
-  },
-  itemRightBlock: {
-    width: 74,
-    alignItems: 'flex-end',
-    justifyContent: 'center',
+  itemRightBlock: { 
+    alignItems: 'flex-end', 
+    justifyContent: 'space-between',
+    height: 70, 
   },
   badge: {
-    minWidth: 63,
-    height: 24,
-    paddingHorizontal: 8,
-    borderRadius: 4,
-    backgroundColor: '#758AB4',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
+    backgroundColor: '#E8EFFF',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 10,
   },
   badgeText: {
-    fontSize: 7,
-    lineHeight: 9,
+    fontSize: 10,
     fontWeight: '700',
-    color: '#FFFFFF',
-    letterSpacing: 0.4,
-    textTransform: 'lowercase',
+    color: '#4A80FF',
+    textTransform: 'uppercase',
   },
-  badgeSpacer: {
-    height: 24,
-    marginBottom: 10,
+  badgeSpacer: { 
+    height: 20 
   },
   quantityPill: {
-    width: 54,
-    height: 18,
-    borderRadius: 9,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#F3E9E2',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 6,
+    backgroundColor: '#F8F9FB',
+    borderRadius: 12,
+    paddingHorizontal: 4,
+    paddingVertical: 4,
+    borderWidth: 1,
+    borderColor: '#EDEDF2',
   },
-  quantityHit: {
-    width: 12,
-    alignItems: 'center',
+  quantityHit: { 
+    width: 28, 
+    height: 28, 
+    backgroundColor: '#FFFFFF',
+    borderRadius: 8,
+    alignItems: 'center', 
     justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 1,
   },
-  quantityAction: {
-    fontSize: 10,
-    lineHeight: 12,
-    fontWeight: '600',
-    color: '#F39A66',
+  quantityAction: { 
+    fontSize: 16, 
+    fontWeight: '600', 
+    color: '#F39A66' 
   },
-  quantityValue: {
-    fontSize: 9,
-    lineHeight: 11,
-    fontWeight: '500',
-    color: '#B8B1AA',
+  quantityValue: { 
+    fontSize: 14, 
+    fontWeight: '700', 
+    color: '#2D2D2D',
+    marginHorizontal: 12,
   },
-  footerBlock: {
-    paddingTop: 22,
+  footerBlock: { 
+    marginTop: 20,
+    paddingTop: 24,
+    borderTopWidth: 1,
+    borderTopColor: '#F1F1F5',
   },
   totalRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 26,
+    marginBottom: 24,
   },
-  totalLabel: {
-    fontSize: 17,
-    lineHeight: 22,
-    fontWeight: '600',
-    color: '#343434',
+  totalLabel: { 
+    fontSize: 16, 
+    fontWeight: '600', 
+    color: '#7D7D7D' 
   },
-  totalValue: {
-    fontSize: 17,
-    lineHeight: 22,
-    fontWeight: '700',
-    color: '#F18E4B',
+  totalValue: { 
+    fontSize: 24, 
+    fontWeight: '800', 
+    color: '#1A1A1A' 
   },
   checkoutButton: {
-    height: 36,
-    borderRadius: 11,
-    backgroundColor: '#F59158',
+    height: 58, 
+    borderRadius: 20,
+    backgroundColor: '#F39A66',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    shadowColor: '#F39A66',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.3,
+    shadowRadius: 12,
+    elevation: 5,
   },
-  checkoutText: {
-    fontSize: 11,
-    lineHeight: 14,
-    fontWeight: '600',
-    color: '#FFFFFF',
+  checkoutText: { 
+    fontSize: 17, 
+    fontWeight: '700', 
+    color: '#FFFFFF' 
   },
 });

@@ -1,47 +1,63 @@
 import React from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons, Feather } from '@expo/vector-icons';
 
 import HomeScreen from './src/screens/HomeScreen.js';
 import ScanScreen from './src/screens/ScanScreen.js';
 import CartScreen from './src/screens/CartScreen.js';
-
-const HOME_TAB_ICON = require('./assets/images/tab-home-outline.png');
-const CART_TAB_ICON = require('./assets/images/tab-cart-outline.png');
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
 const PlaceholderScreen = () => <View style={styles.placeholderScreen} />;
 
-function TabAssetIcon({ focused, source, tintColor }) {
+// --- COMPONENT BỌC CHUNG CHO CÁC ICON (TẠO NỀN XANH) ---
+function TabIconWrapper({ focused, children }) {
   return (
-    <View style={focused ? styles.activeTabBg : null}>
-      <Image source={source} style={[styles.assetTabIcon, { tintColor }]} resizeMode="contain" />
+    <View style={[styles.iconBg, focused && styles.iconActiveBg]}>
+      {children}
+    </View>
+  );
+}
+
+// --- COMPONENT ICON HOME TỰ VẼ (ĐÃ FIX LỖI HIỂN THỊ) ---
+function CustomHomeIcon({ color }) {
+  return (
+    <View style={styles.houseContainer}>
+      {/* Mái nhà hình tam giác */}
+      <View style={[styles.houseRoof, { borderBottomColor: color }]} />
+      {/* Thân nhà */}
+      <View style={[styles.houseBody, { borderColor: color }]}>
+        {/* Chấm tròn ở giữa */}
+        <View style={[styles.houseDot, { backgroundColor: color }]} />
+      </View>
     </View>
   );
 }
 
 function MainTabs() {
+  const ACTIVE_COLOR = "#db3434"; // Màu xanh dương khi chọn
+  const INACTIVE_COLOR = "#3474db"; // Màu xám khi không chọn
+
   return (
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
         tabBarShowLabel: false,
         tabBarStyle: styles.tabBar,
-        tabBarActiveTintColor: '#F39A66',
-        tabBarInactiveTintColor: '#B8B8B8',
       }}
     >
       <Tab.Screen
         name="HomeTab"
         component={HomeScreen}
         options={{
-          tabBarIcon: ({ color, focused }) => (
-            <TabAssetIcon focused={focused} source={HOME_TAB_ICON} tintColor={color} />
+          tabBarIcon: ({ focused }) => (
+            <TabIconWrapper focused={focused}>
+              <CustomHomeIcon color={focused ? ACTIVE_COLOR : INACTIVE_COLOR} />
+            </TabIconWrapper>
           ),
         }}
       />
@@ -50,8 +66,17 @@ function MainTabs() {
         name="NotificationsTab"
         component={PlaceholderScreen}
         options={{
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="notifications-outline" size={24} color={color} />
+          tabBarIcon: ({ focused }) => (
+            <TabIconWrapper focused={focused}>
+              <View>
+                <Ionicons 
+                  name="notifications-outline" 
+                  size={24} 
+                  color={focused ? ACTIVE_COLOR : INACTIVE_COLOR} 
+                />
+                <View style={styles.redDot} />
+              </View>
+            </TabIconWrapper>
           ),
         }}
       />
@@ -66,8 +91,14 @@ function MainTabs() {
           },
         })}
         options={{
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="scan-outline" size={30} color={color} />
+          tabBarIcon: ({ focused }) => (
+            <TabIconWrapper focused={focused}>
+              <MaterialCommunityIcons 
+                name="scan-helper" 
+                size={28} 
+                color={focused ? ACTIVE_COLOR : INACTIVE_COLOR} 
+              />
+            </TabIconWrapper>
           ),
         }}
       />
@@ -76,8 +107,14 @@ function MainTabs() {
         name="HistoryTab"
         component={PlaceholderScreen}
         options={{
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="time-outline" size={24} color={color} />
+          tabBarIcon: ({ focused }) => (
+            <TabIconWrapper focused={focused}>
+              <MaterialCommunityIcons 
+                name="history" 
+                size={26} 
+                color={focused ? ACTIVE_COLOR : INACTIVE_COLOR} 
+              />
+            </TabIconWrapper>
           ),
         }}
       />
@@ -86,8 +123,14 @@ function MainTabs() {
         name="CartTab"
         component={CartScreen}
         options={{
-          tabBarIcon: ({ color, focused }) => (
-            <TabAssetIcon focused={focused} source={CART_TAB_ICON} tintColor={color} />
+          tabBarIcon: ({ focused }) => (
+            <TabIconWrapper focused={focused}>
+              <Feather 
+                name="shopping-cart" 
+                size={24} 
+                color={focused ? ACTIVE_COLOR : INACTIVE_COLOR} 
+              />
+            </TabIconWrapper>
           ),
         }}
       />
@@ -103,9 +146,7 @@ export default function App() {
         <Stack.Screen
           name="Scan"
           component={ScanScreen}
-          options={{
-            animation: 'slide_from_bottom',
-          }}
+          options={{ animation: 'slide_from_bottom' }}
         />
       </Stack.Navigator>
     </NavigationContainer>
@@ -113,32 +154,77 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  placeholderScreen: {
-    flex: 1,
-    backgroundColor: '#ffffff',
-  },
+  placeholderScreen: { flex: 1, backgroundColor: '#ffffff' },
   tabBar: {
     position: 'absolute',
-    bottom: 10,
-    left: 16,
-    right: 16,
+    bottom: 25,
+    left: 20,
+    right: 20,
     backgroundColor: '#ffffff',
-    borderRadius: 28,
-    height: 66,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.08,
-    shadowRadius: 18,
-    elevation: 4,
+    borderRadius: 20,
+    height: 75,
+    elevation: 5,
     borderTopWidth: 0,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    paddingBottom: 0,
   },
-  activeTabBg: {
-    backgroundColor: '#FFF1E8',
-    padding: 10,
+  // Nền icon
+  iconBg: {
+    width: 45,
+    height: 45,
     borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  assetTabIcon: {
-    width: 22,
-    height: 22,
+  iconActiveBg: {
+    backgroundColor: '#E3F2FD', // Nền xanh nhạt
   },
+  // Style vẽ nhà (đã căn chỉnh chuẩn)
+  houseContainer: {
+    width: 24,
+    height: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  houseRoof: {
+    width: 0,
+    height: 0,
+    backgroundColor: 'transparent',
+    borderStyle: 'solid',
+    borderLeftWidth: 10,
+    borderRightWidth: 10,
+    borderBottomWidth: 8,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+    marginBottom: -1, // Để khít với thân nhà
+    zIndex: 2,
+  },
+  houseBody: {
+    width: 16,
+    height: 12,
+    borderWidth: 1.8,
+    borderRadius: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+  },
+  houseDot: {
+    width: 4,
+    height: 4,
+    borderRadius: 2,
+  },
+  redDot: {
+    position: 'absolute',
+    right: -2,
+    top: 0,
+    backgroundColor: '#FF5252',
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: '#FFF',
+  }
 });
