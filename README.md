@@ -9,6 +9,6 @@
 Hình ảnh kết quả:
 
 ![](./assets/images/anh1b.jpg)
-![](./assets/images/images/anh3b.jpg)
+![](./assets/images/anh3b.jpg)
 ![](./assets/images/anh2b.jpg)
 
